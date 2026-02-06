@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/prijava.css') }}">
+{% endblock %}
+
+{% block title %}Prijava | Tasker{% endblock %}
+
+{% block content %}
+<form id="prijava" class="d-flex flex-column" novalidate>
+    <h2>Prijava</h2>
+    <label for="korisnicko_ime">Korisničko ime <span class="obavezno">*</span></label>
+    <input type="text" id="korisnicko_ime" name="korisnicko_ime" required placeholder="Unesite korisničko ime">
+    <label for="lozinka">Lozinka <span class="obavezno">*</span></label>
+    <div class="password-div">
+        <input type="password" id="lozinka" name="lozinka" required placeholder="Unesite lozinku">
+        <i id="pokazi_lozinku" class="bi bi-eye-slash"></i>
+    </div>
+    <input type="submit" value="Prijavi se">
+    <p class="registracija-redirect">Nemate račun? <a href="{{ url_for('auth.registrirajSe') }}">Registrirajte se
+            ovdje</a></p>
+    <p class="uputa">Polja označena s <span class="obavezno">*</span> su obavezna.</p>
+    <p class="uputa">Testni korisnik: korisničko ime <span class="obavezno">"obican"</span>, lozinka <span
+            class="obavezno">"obican123"</span></p>
+    <p class="uputa">Testni korisnik admin: korisničko ime <span class="obavezno">"admin"</span>, lozinka <span
+            class="obavezno">"adminPuP"</span></p>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/prijava.js') }}"></script>
+{% endblock %}

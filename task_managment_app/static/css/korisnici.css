@@ -1,0 +1,32 @@
+td {
+    width: 200px;
+}
+
+table {
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+th {
+    background-color: rgb(31, 6, 54) !important;
+    color: white;
+}
+
+.zadaciStranicenje {
+    border: none;
+    background-color: transparent;
+    color: rgb(31, 6, 54);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+.zadaciStranicenje i {
+    font-size: 1.2rem;
+    vertical-align: middle;
+}
+
+.zadaciStranicenje:hover {
+    background-color: rgba(31, 6, 54, 0.1);
+}

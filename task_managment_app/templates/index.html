@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Tasker{% endblock %}
+
+{% block content %}
+<div>
+    <div class="d-flex justify-content-center align-items-center mb-2">
+        <img src="{{ url_for('static', filename='images/favicon_tasker.png') }}" alt="Logo aplikacije" width="100"
+            height="100">
+    </div>
+    <h1 class="naslov d-flex justify-content-center mt-4">Dobrodošli u Tasker App{{ ", " + g.korisnik.ime + " " +
+        g.korisnik.prezime if g.korisnik
+        else
+        '' }}</h1>
+    <p class="podnaslov">Vaš pouzdan alat za <span class="narancasti-tekst">upravljanje zadacima.</span></p>
+</div>
+
+<div class="opis-aplikacije">
+    <p>Organizirajte svoje zadatke učinkovito i jednostavno.</p>
+    <p><span class="narancasti-tekst"><a href="{{ url_for('auth.prijaviSe') }}">Prijavite se</a></span> ili <span
+            class="narancasti-tekst"><a href="{{ url_for('auth.registrirajSe') }}"
+                class="text-decoration-none">registrirajte</a></span>
+        kako
+        biste započeli.</p>
+</div>
+<a class="btn btn-tasker" href="{{ url_for('zadaci.zadaci') }}">Idi na moje zadatke</a>
+{% endblock %}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Edu+SA+Hand:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block styles %}{% endblock %}
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/favicon_round.png') }}">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+
+<body>
+
+    {% if g.korisnik and g.korisnik.idUloga == 1 %}
+    <div class="bg-primary">
+        <div class="p-1 container">
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="mb-0 text-white">Registriran: {{ g.korisnik.create_time }}</p>
+                <p class="mb-0 text-white">Dobrodošli, administrator {{ g.korisnik.ime }} {{ g.korisnik.prezime }}!</p>
+                <p class="mb-0 text-white">Zadnje ažuriran: {{ g.korisnik.update_time }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+
+    <div class="navigacija">
+        <header class="container py-2">
+            <nav class="navbar navbar-expand-lg">
+                <img src="{{ url_for('static', filename='images/favicon_tasker.png') }}" alt="logo" width="45"
+                    height="45" class="d-inline-block align-text-top me-4">
+
+                <ul class="list-unstyled d-flex mb-0 gap-3">
+                    <li>
+                        <a class="text-decoration-none poveznice" href="{{ url_for('pocetna') }}">
+                            Početna
+                        </a>
+                    </li>
+                    {% if g.korisnik %}
+                    <li>
+                        <a class="text-decoration-none poveznice" href="{{ url_for('zadaci.zadaci') }}">Moji zadaci</a>
+                    </li>
+                    <li>
+                        <a class="text-decoration-none poveznice"
+                            href="{{ url_for('zadaci.statistika_zadataka') }}">Statistika zadataka</a>
+                    </li>
+                    {% endif %}
+
+                    {% if g.korisnik and g.korisnik.idUloga == 1 %}
+                    <li>
+                        <a class="text-decoration-none poveznice"
+                            href="{{ url_for('korisnici.korisnici_index') }}">Upravljanje korisnicima</a>
+                    </li>
+                    {% endif %}
+                </ul>
+                <ul class="list-unstyled d-flex mb-0 gap-3 ms-auto">
+                    {% if g.korisnik %}
+                    <li>
+                        <a class="text-decoration-none btn btn-outline-danger gumbi" id="gumbOdjava">
+                            Odjavi se
+                        </a>
+                    </li>
+                    {% else %}
+                    <li>
+                        <a class="text-decoration-none btn btn-outline-warning gumbi"
+                            href="{{ url_for('auth.prijaviSe') }}">
+                            Prijava
+                        </a>
+                    </li>
+                    <li>
+                        <a class="text-decoration-none btn btn-outline-light gumbi"
+                            href="{{ url_for('auth.registrirajSe') }}">
+                            Registracija
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+
+            </nav>
+        </header>
+    </div>
+
+    <main class="container">
+        <section>
+            {% block content %}{% endblock %}
+        </section>
+    </main>
+
+    {% block calendar %}{% endblock %}
+
+    <div class="podnozje">
+        <footer class="container d-flex justify-content-between py-2">
+            <p class="mb-0">&copy; 2026 Tasker App - Sva prava pridržana.</p>
+            <p class="mb-0">Testni podaci: Korisničko ime: <span class="obavezno">admin</span>, Lozinka: <span
+                    class="obavezno">adminPuP</span></p>
+            <p class="mb-0">Izradio: Niko Crnčec</p>
+        </footer>
+    </div>
+
+    <div class="modal fade" id="infoModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body" id="modalPoruka"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/pomocneFunkcije.js') }}"></script>
+    {% block scripts %}
+    {% endblock %}
+</body>
+
+</html>

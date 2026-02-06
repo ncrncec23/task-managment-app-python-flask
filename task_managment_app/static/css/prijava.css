@@ -1,0 +1,96 @@
+#prijava {
+    background-color: rgb(31, 6, 54) !important;
+    padding: 5rem;
+    color: white !important;
+    border-radius: 3rem;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+#prijava h2 {
+    font-weight: 700;
+    font-family: "Edu SA Hand", cursive !important;
+    font-optical-sizing: auto !important;
+    font-style: normal !important;
+}
+
+label {
+    font-size: 0.7rem;
+    text-align: start;
+    margin-bottom: 0.4rem !important;
+}
+
+h2 {
+    margin-bottom: 2rem !important;
+}
+
+input {
+    margin-bottom: 1rem !important;
+}
+
+input[type="submit"] {
+    background-color: orange !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.5rem;
+    border-radius: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+input[type="submit"]:hover {
+    background-color: rgb(255, 140, 0) !important;
+}
+
+input[type="text"],
+input[type="password"] {
+    all: unset;
+    width: 300px;
+    padding: 0.8rem;
+    padding-left: 1.3rem;
+    padding-right: 1.3rem;
+    border: 2px solid #ced4da;
+    border-radius: 0.8rem;
+    text-align: start;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    box-shadow: 0 0 10px 3px #d5e9fd;
+    border: 2px solid #d5e9fd;
+    background-color: #d5e9fd59;
+    color: #d5e9fd;
+}
+
+.obavezno {
+    color: orange !important;
+}
+
+.registracija-redirect a {
+    color: orange !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.registracija-redirect {
+    text-align: start;
+    font-size: 0.8rem;
+}
+
+.uputa {
+    margin: 0 !important;
+    font-size: 0.7rem;
+    text-align: start;
+}
+
+.password-div {
+    position: relative;
+}
+
+.bi {
+    font-size: 1.3rem;
+    position: absolute;
+    left: 87%;
+    top: 16%;
+    cursor: pointer;
+}

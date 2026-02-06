@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/statistika.css') }}">
+{% endblock %}
+
+{% block title %}Statistika zadataka | Tasker{% endblock %}
+
+{% block calendar %}
+<div class="container d-flex justify-content-start align-items-center mt-4">
+    <h2 class="m-0">Odaberite datum za prikaz statistike</h2>
+</div>
+<div class="container my-4 pozadina-kalendar">
+    <div id="calendar"></div>
+</div>
+<div class="modal fade" id="statistikaModal" tabindex="-1" aria-labelledby="statistikaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content statistika-modal p-5">
+            <div id="statistika-podaci" class="my-3 d-flex gap-3 justify-content-center"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/statistika.js') }}"></script>
+<script src=" https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js "></script>
+<script>
+    window.addEventListener('DOMContentLoaded', function () {
+        let selectedDate = null;
+        const calendarEl = document.getElementById('calendar');
+        const calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            height: 'auto',
+            aspectRatio: 1.6,
+            headerToolbar: {
+                left: 'prev,next',
+                center: 'title',
+                right: 'today'
+            },
+            locale: 'hr',
+            buttonText: {
+                today: 'Danas',
+                month: 'Mjesec',
+                week: 'Tjedan',
+                day: 'Dan'
+            },
+            dateClick: function (info) {
+                if (selectedDate) {
+                    selectedDate.classList.remove('selected-day');
+                }
+                info.dayEl.classList.add('selected-day');
+                selectedDate = info.dayEl;
+                const modalEl = document.getElementById('statistikaModal');
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+                prikaziStatistike(info.dateStr);
+            }
+        })
+        calendar.render()
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+.pozadina-kalendar {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.selected-day {
+    background-color: rgba(31, 6, 54, 0.522) !important;
+}
+
+.statistika-modal {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 20px;
+    border: 0
+}

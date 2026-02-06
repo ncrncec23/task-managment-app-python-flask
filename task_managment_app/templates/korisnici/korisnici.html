@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/korisnici.css') }}">
+{% endblock %}
+
+{% block title %}Upravljanje korisnicima | Tasker{% endblock %}
+
+{% block content %}
+<div id="ispisiSveKorisnike">
+</div>
+<div id="stranicenjeKorisnici" class="d-flex justify-content-center my-3"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/korisnici.js') }}"></script>
+{% endblock %}

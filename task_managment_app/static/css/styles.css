@@ -1,0 +1,134 @@
+.navigacija {
+    background-color: rgb(31, 6, 54);
+    z-index: 1000;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.podnozje {
+    background-color: rgb(31, 6, 54);
+    color: white;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: #d5e9fd !important;
+    font-family: "Roboto", sans-serif !important;
+    font-optical-sizing: auto !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    font-variation-settings:
+        "wdth" 100 !important;
+}
+
+.gumbi {
+    border-radius: 1rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+}
+
+main {
+    flex: 1;
+    display: flex;
+}
+
+main section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+html,
+body {
+    min-height: 100vh;
+}
+
+.naslov {
+    font-size: 3rem;
+    font-weight: 700;
+    font-family: "Edu SA Hand", cursive !important;
+    font-optical-sizing: auto !important;
+    font-style: normal !important;
+    margin-bottom: 1.5rem;
+    color: rgb(31, 6, 54) !important;
+}
+
+.btn-tasker {
+    background-color: rgb(31, 6, 54) !important;
+    color: white !important;
+    border: 2px solid rgb(31, 6, 54) !important;
+}
+
+.btn-tasker:hover {
+    background-color: orange !important;
+    border: 2px solid orange !important;
+    color: white !important;
+}
+
+.poveznice {
+    color: white !important;
+}
+
+.poveznice:hover {
+    color: orange !important;
+}
+
+.podnaslov {
+    text-align: center;
+    font-size: 1.5rem;
+    color: rgb(31, 6, 54) !important;
+    margin-bottom: 2rem;
+}
+
+.narancasti-tekst a {
+    color: inherit !important;
+    text-decoration: none !important;
+    font-weight: 500;
+}
+
+.narancasti-tekst a:hover {
+    text-decoration: underline !important;
+}
+
+.narancasti-tekst {
+    color: orange !important;
+    font-weight: 500;
+    font-size: 1.7rem;
+}
+
+.opis-aplikacije {
+    font-size: 1.1rem;
+    color: rgb(31, 6, 54) !important;
+}
+
+.opis-aplikacije {
+    text-align: center;
+    font-weight: 500;
+}
+
+.greska-modal {
+    background-color: #e74d3cce !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    padding: 0rem !important;
+    border-radius: 1.2rem !important;
+    text-align: center !important;
+    font-size: 1rem !important;
+    box-shadow: 0 10px 30px rgba(192, 57, 43, 0.4) !important;
+    border: 1px solid #e74c3c !important;
+}
+
+.uspjeh-modal {
+    background-color: #27ae5fbd !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    padding: 0rem !important;
+    border-radius: 1.2rem !important;
+    text-align: center !important;
+    font-size: 1rem !important;
+    box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4) !important;
+    border: 1px solid #27ae60 !important;
+}
