@@ -10,6 +10,38 @@
 <div id="ispisiSveKorisnike">
 </div>
 <div id="stranicenjeKorisnici" class="d-flex justify-content-center my-3"></div>
+
+<div class="modal fade" id="urediKorisnika" tabindex="-1" aria-labelledby="urediKorisnikaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-korisnik-content p-5">
+            <h2 class="naslov-modal mb-4" id="naslovUrediKorisnika">Uredi korisnika</h2>
+            <form novalidate class="d-flex flex-column justify-content-left">
+                <input type="hidden" id="idKorisnik">
+                <label for="imeKorisnika" class="labele-korisnika">Ime korisnika <span class="obavezno">*</span></label>
+                <input type="text" id="imeKorisnika" class="form-control" required>
+                <label for="prezimeKorisnika" class="labele-korisnika">Prezime korisnika <span
+                        class="obavezno">*</span></label>
+                <input type="text" id="prezimeKorisnika" class="form-control" required>
+                <label for="emailKorisnika" class="labele-korisnika">Email korisnika <span
+                        class="obavezno">*</span></label>
+                <input type="email" id="emailKorisnika" class="form-control" required>
+                <label for="username" class="labele-korisnika">Korisničko ime <span class="obavezno">*</span></label>
+                <input type="text" id="username" class="form-control" required>
+                <label for="ulogaKorisnika" class="labele-korisnika">Uloga korisnika <span
+                        class="obavezno">*</span></label>
+                <select id="ulogaKorisnika" class="form-control" required>
+                    <option value="">Odaberite ulogu</option>
+                    <option value="admin">Admin</option>
+                    <option value="korisnik">Korisnik</option>
+                </select>
+            </form>
+            <div class="d-flex justify-content-end align-items-center gap-2">
+                <button type="button" class="btn btn-danger zatvori" data-bs-dismiss="modal">Zatvori</button>
+                <button type="button" class="btn spremi" id="spremiKorisnika">Spremi korisnika</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}

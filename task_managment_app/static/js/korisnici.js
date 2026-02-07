@@ -2,10 +2,12 @@ window.addEventListener('DOMContentLoaded', () => {
     ucitajKorisnike(1);
 });
 
+let sviKorisnici = [];
+
 async function ucitajKorisnike(str) {
     const container = document.getElementById('ispisiSveKorisnike');
+    sviKorisnici = [];
     if (!container) return;
-
     const table = document.createElement('table');
     table.classList.add('table', 'table-striped', 'table-hover', 'table-bordered', 'table-center');
 
@@ -46,6 +48,8 @@ async function ucitajKorisnike(str) {
         const tbody = table.querySelector('tbody');
         tbody.innerHTML = '';
 
+        sviKorisnici = korisnici;
+
         korisnici.forEach(korisnik => {
             const row = document.createElement('tr');
             row.innerHTML = `
@@ -73,18 +77,112 @@ async function ucitajKorisnike(str) {
     }
 }
 
+document.getElementById('spremiKorisnika').addEventListener('click', async () => {
+    const idKorisnik = document.getElementById('idKorisnik').value;
+    let ulogaBroj = 0;
+    const ime = document.getElementById('imeKorisnika').value;
+    const prezime = document.getElementById('prezimeKorisnika').value;
+    const email = document.getElementById('emailKorisnika').value;
+    const username = document.getElementById('username').value;
+    const uloga = document.getElementById('ulogaKorisnika').value;
+    if (!ime || !prezime || !email || !username || !uloga) {
+        otvoriModal('Sva polja su obavezna.', false);
+        setTimeout(() => {
+            zatvoriModal();
+        }, 1500);
+        return;
+    }
+
+    if (uloga == 'admin') {
+        ulogaBroj = 1;
+    } else if (uloga == 'korisnik') {
+        ulogaBroj = 2;
+    }
+
+    try {
+        console.log({ idKorisnik, ime, prezime, email, username, ulogaBroj });
+        const odgovor = await fetch(`/api/korisnici/${idKorisnik}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                ime: ime,
+                prezime: prezime,
+                email: email,
+                username: username,
+                idUloga: ulogaBroj
+            })
+        });
+
+        if (odgovor.ok) {
+            otvoriModal('Korisnik je uspješno ažuriran.', true);
+            setTimeout(() => {
+                zatvoriModal();
+                ucitajKorisnike(1);
+            }, 1500);
+        } else {
+            const greska = await odgovor.json();
+            otvoriModal(`Greška, ${greska.pogreska}`, false);
+            setTimeout(() => {
+                zatvoriModal();
+            }, 1500);
+        }
+    } catch (error) {
+        otvoriModal('Greška prilikom spremanja korisnika.', false);
+        setTimeout(() => {
+            zatvoriModal();
+        }, 1500);
+        console.error('Greška prilikom spremanja korisnika:', error);
+    }
+});
+
 function urediKorisnika(id) {
-    // Implementacija funkcionalnosti za uređivanje korisnika
-    console.log(`Uredi korisnika s ID: ${id}`);
+    const korisnikObj = sviKorisnici.find(k => k.idKorisnik === id);
+    const modalInstace = new bootstrap.Modal(document.getElementById('urediKorisnika'));
+    const idKorisnikaInput = document.getElementById('idKorisnik');
+    const ime = document.getElementById('imeKorisnika');
+    const prezime = document.getElementById('prezimeKorisnika');
+    const email = document.getElementById('emailKorisnika');
+    const username = document.getElementById('username');
+    const uloga = document.getElementById('ulogaKorisnika');
+    idKorisnikaInput.value = id;
+    ime.value = korisnikObj.ime;
+    prezime.value = korisnikObj.prezime;
+    email.value = korisnikObj.email;
+    username.value = korisnikObj.username;
+    uloga.value = korisnikObj.uloga;
+    modalInstace.show();
 }
 
-function obrisiKorisnika(id) {
+async function obrisiKorisnika(id) {
+    try {
+        const odgovor = await fetch(`/api/korisnici/${id}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin'
+        });
 
-    // Implementacija funkcionalnosti za brisanje korisnika
-    console.log(`Obriši korisnika s ID: ${id}`);
+        if (odgovor.ok) {
+            otvoriModal('Korisnik je uspješno obrisan.', true);
+            setTimeout(() => {
+                zatvoriModal();
+                ucitajKorisnike(1);
+            }, 1500);
+        }
+    } catch (error) {
+        otvoriModal('Greška prilikom brisanja korisnika.', false);
+        setTimeout(() => {
+            zatvoriModal();
+        }, 1500);
+        console.error('Greška prilikom brisanja korisnika:', error);
+    }
 }
 
 function novaLozinka(id) {
     // Implementacija funkcionalnosti za postavljanje nove lozinke korisnika
-    console.log(`Postavi novu lozinku za korisnika s ID: ${id}`);
+    console.log(`Postavi novu lozinku za korisnika s ID: ${id} `);
 }  
