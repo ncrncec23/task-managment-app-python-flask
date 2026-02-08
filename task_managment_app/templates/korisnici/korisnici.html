@@ -42,6 +42,23 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="novaLozinkaModal" tabindex="-1" aria-labelledby="novaLozinkaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content modal-korisnik-content p-5">
+            <h2 class="naslov-modal mb-4" id="naslovNovaLozinka">Postavi novu lozinku</h2>
+            <form novalidate class="d-flex flex-column justify-content-left">
+                <input type="hidden" id="idKorisnikNovaLozinka">
+                <label for="novaLozinka" class="labele-korisnika">Nova lozinka <span class="obavezno">*</span></label>
+                <input type="password" id="novaLozinka" class="form-control" required>
+            </form>
+            <div class="d-flex justify-content-end align-items-center gap-2">
+                <button type="button" class="btn btn-danger zatvori" data-bs-dismiss="modal">Zatvori</button>
+                <button type="button" class="btn spremi" id="spremiNovuLozinku">Spremi lozinku</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}

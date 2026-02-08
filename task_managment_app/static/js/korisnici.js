@@ -183,6 +183,46 @@ async function obrisiKorisnika(id) {
 }
 
 function novaLozinka(id) {
-    // Implementacija funkcionalnosti za postavljanje nove lozinke korisnika
-    console.log(`Postavi novu lozinku za korisnika s ID: ${id} `);
-}  
+    const modalInstace = new bootstrap.Modal(document.getElementById('novaLozinkaModal'));
+    modalInstace.show();
+    document.getElementById('spremiNovuLozinku').onclick = async () => {
+        const novaLozinka = document.getElementById('novaLozinka').value;
+        if (!novaLozinka) {
+            otvoriModal('Unesite novu lozinku.', false);
+            setTimeout(() => {
+                zatvoriModal();
+            }, 1500);
+            return;
+        }
+        try {
+            const odgovor = await fetch(`/api/korisnici/novaLozinka/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({ novaLozinka: novaLozinka })
+            });
+
+            if (odgovor.ok) {
+                otvoriModal('Lozinka je uspješno promijenjena.', true);
+                setTimeout(() => {
+                    zatvoriModal();
+                    ucitajKorisnike(1);
+                }, 1500);
+            } else {
+                const greska = await odgovor.json();
+                otvoriModal(`Greška, ${greska.pogreska}`, false);
+                setTimeout(() => {
+                    zatvoriModal();
+                }, 1500);
+            }
+        } catch (error) {
+            otvoriModal('Greška prilikom promjene lozinke.', false);
+            setTimeout(() => {
+                zatvoriModal();
+            }, 1500);
+            console.error('Greška prilikom promjene lozinke:', error);
+        }
+    };
+}

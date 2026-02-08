@@ -36,7 +36,7 @@ def korisnici_podaci(idKorisnik=None):
                 SELECT k.idKorisnik, k.ime, k.prezime, k.email, k.username, u.naziv AS uloga
                 FROM korisnici k
                 JOIN uloge u ON k.idUloga = u.idUloga
-                ORDER BY k.idKorisnik ASC
+                ORDER BY (uloga = 'admin') DESC
                 LIMIT ? OFFSET ?
                 ''',
                 (limit, offset)
@@ -101,3 +101,28 @@ def korisnici_podaci(idKorisnik=None):
                 return jsonify({'uspjeh': False, 'pogreska': str(e)}), 500
         except baza.Error as e:
             return jsonify({'uspjeh': False, 'pogreska': str(e)}), 500
+
+@bp.route('/api/korisnici/novaLozinka/<int:idKorisnik>', methods=['PUT'])
+@prijava_potrebna
+@admin_potreban
+def nova_lozinka(idKorisnik):
+    baza = spoji_se_na_bazu()
+    try:
+        data = request.get_json()
+        novaLozinka = data.get('novaLozinka')
+
+        if not novaLozinka:
+            return jsonify({'uspjeh': False, 'pogreska': 'Nova lozinka je obavezna'}), 400
+        
+        if len(novaLozinka) < 8:
+            return jsonify({'uspjeh': False, 'pogreska': 'Lozinka mora imati najmanje 8 znakova'}), 400
+        
+        hashLozinka = generate_password_hash(novaLozinka)
+        baza.execute(
+            'UPDATE korisnici SET password_hash = ? WHERE idKorisnik = ?',
+            (hashLozinka, idKorisnik)
+        )
+        baza.commit()
+        return jsonify({'uspjeh': True}), 200
+    except baza.Error as e:
+        return jsonify({'uspjeh': False, 'pogreska': str(e)}), 500
